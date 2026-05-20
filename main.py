@@ -1,4 +1,5 @@
 # main.py (with speed slider)
+import asyncio
 import pygame
 import sys
 import json
@@ -61,7 +62,7 @@ class HighScoreManager:
 # ----------------------------------------------------------------------
 # Main Game Loop
 # ----------------------------------------------------------------------
-def main():
+async def main():
     pygame.init()
     screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
     pygame.display.set_caption(WINDOW_TITLE)
@@ -84,12 +85,12 @@ def main():
     difficulty_mgr = None
     ui = None
 
-    running = True
     while running:
+        await asyncio.sleep(0)
         # ------------------------------ MENU ------------------------------
         if current_scene == "menu":
             scene = MenuScene()
-            result = scene.run(screen, fonts)
+            result = await scene.run(screen, fonts)
             if result == "mode_select":
                 current_scene = "mode_select"
             elif result == "high_scores":
@@ -100,13 +101,13 @@ def main():
         # ------------------------------ HIGH SCORES ------------------------------
         elif current_scene == "high_scores":
             scene = HighScoresScene()
-            scene.run(screen, fonts)
+            await scene.run(screen, fonts)
             current_scene = "menu"
 
         # ------------------------------ MODE SELECT ------------------------------
         elif current_scene == "mode_select":
             scene = ModeSelectScene()
-            result = scene.run(screen, fonts)
+            result = await scene.run(screen, fonts)
             if result in ("pvai", "aibattle"):
                 game_mode = result
                 if game_mode == "pvai":
@@ -122,7 +123,7 @@ def main():
         # ------------------------------ NAME INPUT ------------------------------
         elif current_scene == "name_input":
             scene = NameInputScene()
-            result = scene.run(screen, fonts)
+            result = await scene.run(screen, fonts)
             if result and result not in ("quit", "menu"):
                 player_name = result
                 current_scene = "difficulty_select"
@@ -134,7 +135,7 @@ def main():
         # ------------------------------ DIFFICULTY SELECT ------------------------------
         elif current_scene == "difficulty_select":
             scene = DifficultySelectScene()
-            result = scene.run(screen, fonts)
+            result = await scene.run(screen, fonts)
             if result in ("easy", "medium", "hard"):
                 selected_difficulty = result
                 current_scene = "speed_select"
@@ -148,7 +149,7 @@ def main():
             from constants import DIFFICULTY_PRESETS
             default_speed = DIFFICULTY_PRESETS[selected_difficulty]["base_speed"]
             scene = SpeedSelectScene()
-            result = scene.run(screen, fonts, default_speed=default_speed)
+            result = await scene.run(screen, fonts, default_speed=default_speed)
             if isinstance(result, int):
                 selected_speed = result
                 current_scene = "map_select"
@@ -160,7 +161,7 @@ def main():
         # ------------------------------ MAP SELECT ------------------------------
         elif current_scene == "map_select":
             scene = MapSelectScene()
-            result = scene.run(screen, fonts)
+            result = await scene.run(screen, fonts)
             if result in ("classic", "maze", "cross", "spiral"):
                 selected_map = result
                 current_scene = "ai_select"
@@ -172,7 +173,7 @@ def main():
         # ------------------------------ AI SELECT ------------------------------
         elif current_scene == "ai_select":
             scene = AISelectScene()
-            result = scene.run(screen, fonts)
+            result = await scene.run(screen, fonts)
             if isinstance(result, list):
                 selected_ai_ids = result
                 game = Game(mode=game_mode, map_name=selected_map, player_name=player_name, enabled_ai_ids=selected_ai_ids)
@@ -222,6 +223,7 @@ def main():
                 if paused:
                     ui.draw_pause()
                     pygame.display.flip()
+                    await asyncio.sleep(0)
                     continue
 
                 directions = {}
@@ -262,6 +264,7 @@ def main():
 
                 ui.draw(game, difficulty_mgr, ai_brains)
                 pygame.display.flip()
+                await asyncio.sleep(0)
 
             # Game over
             ui.set_game_over()
@@ -280,7 +283,7 @@ def main():
                 high_scores.add_score("aibattle", winner_name, 0)
 
             scene = GameOverScene()
-            result = scene.run(screen, fonts, winner_name, scores_with_names, high_scores, game_mode)
+            result = await scene.run(screen, fonts, winner_name, scores_with_names, high_scores, game_mode)
 
             if result == "replay":
                 game = Game(mode=game_mode, map_name=selected_map, player_name=player_name, enabled_ai_ids=selected_ai_ids)
@@ -311,6 +314,6 @@ def main():
     sys.exit()
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
     
     

@@ -1,3 +1,4 @@
+import asyncio
 # scenes/menu.py 
 import pygame
 import random
@@ -35,13 +36,14 @@ class MenuScene:
                 'color': [random.randint(150, 255), random.randint(150, 255), random.randint(150, 255)]
             })
 
-    def run(self, screen, fonts):
+    async def run(self, screen, fonts):
         clock = pygame.time.Clock()
         selected = 0
         button_rects = []
         grid_surface = pygame.Surface((GRID_COLS * CELL_SIZE, GRID_ROWS * CELL_SIZE))
 
         while True:
+            await asyncio.sleep(0)
             self.frame_counter += 1
             self.hue = (self.hue + 0.5) % 360
             self.button_pulse = (self.button_pulse + 0.05) % (2 * math.pi)

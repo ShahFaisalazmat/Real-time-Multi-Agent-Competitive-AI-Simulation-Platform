@@ -1,3 +1,4 @@
+import asyncio
 # scenes/ai_select.py (animated)
 import pygame
 import random
@@ -5,7 +6,7 @@ import math
 from constants import WINDOW_WIDTH, WINDOW_HEIGHT, ACCENT, TEXT_PRIMARY, TEXT_SECONDARY, ASTAR_ID, GREEDY_ID, MINIMAX_ID
 
 class AISelectScene:
-    def run(self, screen, fonts):
+    async def run(self, screen, fonts):
         clock = pygame.time.Clock()
         # Default selections: A* and Greedy enabled, Minimax disabled
         selected_ais = {
@@ -30,6 +31,7 @@ class AISelectScene:
             })
 
         while True:
+            await asyncio.sleep(0)
             clock.tick(30)
             hue = (hue + 0.5) % 360
             pulse = (pulse + 0.05) % (2 * math.pi)

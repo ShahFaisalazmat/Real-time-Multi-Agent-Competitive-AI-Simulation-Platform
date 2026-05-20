@@ -1,3 +1,4 @@
+import asyncio
 # scenes/speed_select.py
 import pygame
 import random
@@ -5,7 +6,7 @@ import math
 from constants import WINDOW_WIDTH, WINDOW_HEIGHT, ACCENT, TEXT_SECONDARY
 
 class SpeedSelectScene:
-    def run(self, screen, fonts, default_speed=12):
+    async def run(self, screen, fonts, default_speed=12):
         clock = pygame.time.Clock()
         speed = default_speed
         hue = 0
@@ -20,6 +21,7 @@ class SpeedSelectScene:
             })
 
         while True:
+            await asyncio.sleep(0)
             clock.tick(30)
             hue = (hue + 0.5) % 360
             for p in particles:

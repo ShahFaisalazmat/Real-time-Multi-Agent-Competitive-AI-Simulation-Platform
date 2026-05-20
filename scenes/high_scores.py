@@ -1,3 +1,4 @@
+import asyncio
 # scenes/high_scores.py (animated)
 import pygame
 import random
@@ -7,7 +8,7 @@ import os
 from constants import WINDOW_WIDTH, WINDOW_HEIGHT, BG_COLOR, ACCENT, TEXT_PRIMARY, TEXT_SECONDARY
 
 class HighScoresScene:
-    def run(self, screen, fonts):
+    async def run(self, screen, fonts):
         clock = pygame.time.Clock()
         scores = self._load_scores()
         hue = 0
@@ -22,6 +23,7 @@ class HighScoresScene:
             })
 
         while True:
+            await asyncio.sleep(0)
             clock.tick(30)
             hue = (hue + 0.5) % 360
 

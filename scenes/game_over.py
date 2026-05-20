@@ -1,3 +1,4 @@
+import asyncio
 # scenes/game_over.py (animated, uses names directly)
 import pygame
 import random
@@ -5,7 +6,7 @@ import math
 from constants import WINDOW_WIDTH, WINDOW_HEIGHT, BG_COLOR, ACCENT, TEXT_PRIMARY, TEXT_SECONDARY
 
 class GameOverScene:
-    def run(self, screen, fonts, winner_name, scores, high_score_manager, mode):
+    async def run(self, screen, fonts, winner_name, scores, high_score_manager, mode):
         """
         scores: dict {snake_name: score} (e.g., {"Shah": 5, "A* Snake": 12})
         """
@@ -26,6 +27,7 @@ class GameOverScene:
             })
 
         while True:
+            await asyncio.sleep(0)
             clock.tick(30)
             hue = (hue + 0.5) % 360
             pulse = (pulse + 0.05) % (2 * math.pi)

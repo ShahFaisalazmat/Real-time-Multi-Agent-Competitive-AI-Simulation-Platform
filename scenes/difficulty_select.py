@@ -1,10 +1,11 @@
+import asyncio
 import pygame
 import random
 import math
 from constants import WINDOW_WIDTH, WINDOW_HEIGHT, ACCENT, TEXT_SECONDARY, DIFFICULTY_PRESETS
 
 class DifficultySelectScene:
-    def run(self, screen, fonts):
+    async def run(self, screen, fonts):
         clock = pygame.time.Clock()
         selected = 0
         difficulties = ["easy", "medium", "hard"]
@@ -23,6 +24,7 @@ class DifficultySelectScene:
             })
 
         while True:
+            await asyncio.sleep(0)
             clock.tick(30)
             hue = (hue + 0.5) % 360
             pulse = (pulse + 0.05) % (2 * math.pi)
