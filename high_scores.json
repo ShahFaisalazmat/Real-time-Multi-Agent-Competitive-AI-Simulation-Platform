@@ -1,0 +1,46 @@
+{
+  "pvai": [
+    {
+      "name": "Player",
+      "score": 37
+    },
+    {
+      "name": "Player",
+      "score": 35
+    },
+    {
+      "name": "Player",
+      "score": 17
+    },
+    {
+      "name": "abc",
+      "score": 13
+    },
+    {
+      "name": "shah",
+      "score": 12
+    }
+  ],
+  "aibattle": [
+    {
+      "winner": "Draw",
+      "timestamp": 388875
+    },
+    {
+      "winner": "A* Snake",
+      "timestamp": 50422
+    },
+    {
+      "winner": "Greedy Snake",
+      "timestamp": 61522
+    },
+    {
+      "winner": "Draw",
+      "timestamp": 130370
+    },
+    {
+      "winner": "Draw",
+      "timestamp": 13847
+    }
+  ]
+}
