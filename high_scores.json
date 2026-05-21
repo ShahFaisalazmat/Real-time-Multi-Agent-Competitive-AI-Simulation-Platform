@@ -23,10 +23,6 @@
   ],
   "aibattle": [
     {
-      "winner": "Draw",
-      "timestamp": 388875
-    },
-    {
       "winner": "A* Snake",
       "timestamp": 50422
     },
@@ -41,6 +37,10 @@
     {
       "winner": "Draw",
       "timestamp": 13847
+    },
+    {
+      "winner": "Draw",
+      "timestamp": 8993
     }
   ]
 }

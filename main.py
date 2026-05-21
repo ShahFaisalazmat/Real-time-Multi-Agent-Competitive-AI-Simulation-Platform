@@ -73,6 +73,7 @@ async def main():
     high_scores = HighScoreManager()
 
     current_scene = "menu"
+    running = True
     game_mode = "pvai"
     selected_difficulty = "medium"
     selected_speed = None
